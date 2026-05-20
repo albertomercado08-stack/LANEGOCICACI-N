@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Negociación en el Sistema Civil Boliviano</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --navy: #0B2046;
+            --navy-light: #1A3668;
+            --gold: #C6A355;
+            --slate: #475569;
+            --pearl: #F5F7FA;
+            --text-dark: #1E293B;
+            --text-body: #334155;
+        }
+
+        * { box-sizing: border-box; }
+        
+        body {
+            background-color: #cbd5e1;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            place-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+        }
+
+        .presentation-wrapper {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+            background-color: var(--pearl);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            max-width: 100%;
+            max-height: 100vh;
+        }
+
+        .slide-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            padding: 50px 70px;
+            display: flex; flex-direction: column;
+            background-color: var(--pearl);
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.4s ease-in-out;
+            z-index: 1;
+        }
+
+        .slide-container.active { opacity: 1; visibility: visible; z-index: 5; }
+
+        .slide-container::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 8px;
+            background: linear-gradient(90deg, var(--navy), var(--gold)); z-index: 10;
+        }
+        
+        .bg-watermark {
+            position: absolute; font-size: 350px; color: var(--gold); opacity: 0.04;
+            right: -20px; bottom: -50px; z-index: 0; transform: rotate(-10deg);
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--navy); margin: 0; }
+        h1 { font-size: 50px; line-height: 1.1; margin-bottom: 20px; }
+        
+        .slide-title { 
+            font-size: 36px; margin-bottom: 20px; border-bottom: 3px solid var(--gold); 
+            padding-bottom: 5px; display: inline-block; align-self: flex-start;
+            flex-shrink: 0; position: relative; z-index: 2;
+        }
+
+        .subtitle { font-size: 22px; color: var(--gold); font-weight: 500; font-family: 'Montserrat', sans-serif; }
+        p, li { font-size: 16px; line-height: 1.5; color: var(--text-body); margin: 0 0 10px 0; }
+        
+        /* Flex setup for content area to distribute space and push bottom elements down */
+        .content-area { 
+            flex-grow: 1; display: flex; flex-direction: column; 
+            justify-content: space-between; /* Crucial to eliminate bottom empty space */
+            position: relative; z-index: 2; height: calc(100% - 70px);
+        }
+
+        /* Layouts Genéricos */
+        .title-slide { text-align: center; justify-content: space-between; align-items: center; padding: 100px 70px; }
+        .section-slide { text-align: center; justify-content: center; align-items: center; background-color: var(--navy); color: var(--pearl); }
+        .section-slide h1 { color: var(--gold); font-size: 60px; }
+        .section-slide p { color: var(--pearl); font-size: 26px; }
+
+        .split-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: stretch; }
+
+        /* Cajas de Relleno Inferior / Notas / Verbatim */
+        .bottom-box {
+            background: var(--navy); color: white; padding: 20px 25px; border-radius: 12px;
+            border-left: 6px solid var(--gold); display: flex; align-items: center; gap: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1); margin-top: 15px; width: 100%;
+        }
+        .bottom-box i { font-size: 35px; color: var(--gold); }
+        .bottom-box div h4 { color: var(--gold); font-size: 18px; margin-bottom: 5px; font-family: 'Montserrat', sans-serif;}
+        .bottom-box div p { color: var(--pearl); margin: 0; font-size: 15px; text-align: justify; }
+
+        .verbatim-box { 
+            background: white; border-left: 5px solid var(--navy); padding: 15px 20px; 
+            font-style: italic; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-radius: 0 8px 8px 0;
+            width: 100%;
+        }
+        .verbatim-box p { color: var(--navy); font-size: 15px; margin: 0; font-family: 'Playfair Display', serif; }
+
+        /* Componentes Específicos */
+        #formula-container { 
+            background: white; border: 2px dashed var(--gold); border-radius: 12px; 
+            padding: 20px; text-align: center; width: 100%; box-shadow: inset 0 0 20px rgba(198, 163, 85, 0.05); 
+        }
+        math { display: inline-block; font-size: 28px; color: var(--navy); font-family: 'Playfair Display', serif; font-weight: 600; margin: 10px 0; }
+        .math-legend { display: flex; justify-content: center; gap: 20px; margin-top: 15px; flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-dark); background: rgba(198, 163, 85, 0.1); padding: 6px 12px; border-radius: 20px; }
+
+        /* Fichas Giratorias */
+        .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; width: 100%; align-content: center; justify-content: center; flex-grow: 1;}
+        .flip-card { background: transparent; height: 280px; perspective: 1000px; }
+        .flip-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer; }
+        .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+        .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; padding: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+        .flip-front { background: var(--navy); display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px solid var(--gold); }
+        .flip-front i { font-size: 45px; color: var(--gold); margin-bottom: 15px; }
+        .flip-front h3 { color: white; font-size: 20px; }
+        .flip-back { background: white; transform: rotateY(180deg); border: 2px solid var(--navy); text-align: left; overflow-y: auto; }
+        .flip-back::-webkit-scrollbar { width: 5px; }
+        .flip-back::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+        .flip-back h4 { color: var(--gold); margin-bottom: 8px; font-size: 15px; font-family: 'Montserrat', sans-serif;}
+        .flip-back p { font-size: 13px; text-align: justify; }
+
+        /* Organigrama Horizontal arreglado */
+        .org-chart { display: flex; flex-direction: column; align-items: center; width: 100%; flex-grow:1; justify-content: center;}
+        .org-root { background: var(--navy); color: white; padding: 12px 30px; border-radius: 30px; font-weight: 600; font-size: 18px; border: 2px solid var(--gold); position: relative; z-index: 2;}
+        .org-root::after { content: ''; position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); width: 2px; height: 20px; background: var(--navy); z-index: 1;}
+        .org-branches { display: flex; justify-content: space-between; position: relative; width: 100%; padding-top: 20px;}
+        /* Linea transversal calculada exactamente para 4 nodos (12.5% a 87.5% = 75% ancho, centrado) */
+        .org-branches::before { content: ''; position: absolute; top: 0; left: 12.5%; width: 75%; height: 2px; background: var(--navy); z-index: 1;}
+        .org-node { background: white; border: 2px solid var(--navy); padding: 15px; border-radius: 12px; width: 22%; text-align: center; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.05); z-index: 2;}
+        .org-node::before { content: ''; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 2px; height: 20px; background: var(--navy); z-index: 1;}
+        .org-node i { color: var(--gold); font-size: 24px; margin-bottom: 8px; }
+        .org-node h4 { font-size: 15px; margin-bottom: 5px; font-family: 'Montserrat', sans-serif;}
+        .org-node p { font-size: 13px; margin: 0; line-height: 1.3;}
+
+        /* Línea de Tiempo (Colorizada) */
+        .timeline { position: relative; padding-left: 40px; margin-top: 10px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; }
+        .timeline::before { content: ''; position: absolute; left: 18px; top: 0; bottom: 0; width: 4px; background: #cbd5e1; border-radius: 2px; }
+        .timeline-item { position: relative; background: white; padding: 15px 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        /* Colors for Timeline 1,2,3 */
+        .timeline-item:nth-child(1) { border-left: 4px solid var(--navy); }
+        .timeline-item:nth-child(2) { border-left: 4px solid var(--gold); }
+        .timeline-item:nth-child(3) { border-left: 4px solid var(--slate); }
+        
+        .timeline-item::after { font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: -40px; top: 15px; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; border: 2px solid white; color: white; }
+        .timeline-item:nth-child(1)::after { content: '1'; background: var(--navy); }
+        .timeline-item:nth-child(2)::after { content: '2'; background: var(--gold); }
+        .timeline-item:nth-child(3)::after { content: '3'; background: var(--slate); }
+        
+        .timeline-item h3 { margin-bottom: 5px; font-size: 18px; }
+        .timeline-item:nth-child(1) h3 { color: var(--navy); }
+        .timeline-item:nth-child(2) h3 { color: var(--gold); }
+        .timeline-item:nth-child(3) h3 { color: var(--slate); }
+        .timeline-item p { margin: 0; font-size: 14px; }
+
+        /* Pilares (Colorizados) */
+        .pillar-wrapper { display: flex; justify-content: space-between; gap: 20px; flex-grow:1; align-items: stretch; border-bottom: 4px solid #cbd5e1; padding-bottom: 15px;}
+        .pillar { flex: 1; background: white; border: 1px solid #e2e8f0; border-radius: 12px 12px 0 0; padding: 20px 15px; display: flex; flex-direction: column; justify-content: flex-start; box-shadow: 0 -5px 15px rgba(0,0,0,0.03); position: relative; }
+        .pillar:nth-child(1) { border-top: 12px solid var(--navy); }
+        .pillar:nth-child(2) { border-top: 12px solid var(--gold); }
+        .pillar:nth-child(3) { border-top: 12px solid var(--slate); }
+        
+        .pillar i { font-size: 35px; text-align: center; margin-bottom: 15px; }
+        .pillar:nth-child(1) i { color: var(--navy); }
+        .pillar:nth-child(2) i { color: var(--gold); }
+        .pillar:nth-child(3) i { color: var(--slate); }
+        
+        .pillar h3 { font-size: 18px; text-align: center; margin-bottom: 10px; }
+        .pillar p { font-size: 14px; margin: 0; text-align: justify; }
+
+        /* Flujo Horizontal / Ecosistema Lineal */
+        .flow-horizontal { display: flex; align-items: center; justify-content: space-between; width: 100%; flex-grow: 1; background: white; padding: 20px; border-radius: 12px; border: 2px solid var(--gold); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .flow-node { text-align: center; width: 28%; }
+        .flow-node i { font-size: 40px; color: var(--navy); margin-bottom: 10px; }
+        .flow-node h4 { color: var(--gold); font-size: 16px; font-family: 'Montserrat', sans-serif; margin-bottom: 5px; }
+        .flow-node p { font-size: 13px; line-height: 1.3; margin: 0; }
+        .flow-arrow-h { color: var(--gold); font-size: 25px; }
+
+        /* Cajas en Cascada */
+        .cascade-wrapper { display: flex; flex-direction: column; gap: 15px; flex-grow: 1; justify-content: center; }
+        .cascade-item { background: white; padding: 15px 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-left: 8px solid var(--navy); display: flex; align-items: center; gap: 20px; margin-left: 0; transition: margin 0.3s; }
+        .cascade-item:nth-child(2) { margin-left: 40px; border-left-color: var(--gold); }
+        .cascade-item:nth-child(3) { margin-left: 80px; border-left-color: var(--slate); }
+        .cascade-icon { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; color: white; flex-shrink: 0;}
+        .cascade-item:nth-child(1) .cascade-icon { background: var(--navy); }
+        .cascade-item:nth-child(2) .cascade-icon { background: var(--gold); }
+        .cascade-item:nth-child(3) .cascade-icon { background: var(--slate); }
+        .cascade-text h3 { font-size: 18px; margin-bottom: 5px; }
+        .cascade-text p { margin: 0; font-size: 14px; }
+
+        /* Flechas Inferiores (Slide 11) */
+        .arrow-system { display: flex; width: 100%; justify-content: space-between; align-items: center; background: var(--navy); border-radius: 40px; padding: 10px 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); margin-top: 15px; }
+        .arr-step { color: white; font-size: 14px; font-weight: 600; text-align: center; flex: 1;}
+        .arr-step span { display: block; font-size: 11px; font-weight: 400; color: var(--gold); margin-top: 4px; }
+        .arr-icon { color: var(--gold); font-size: 20px; }
+
+        /* Dashboard (Slide 26) */
+        .dashboard { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 20px; flex-grow: 1; }
+        .dash-card { background: white; border-radius: 12px; padding: 20px; border-top: 5px solid var(--navy); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .dash-card h4 { font-size: 17px; color: var(--navy); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-family: 'Montserrat', sans-serif;}
+        .dash-card h4 i { color: var(--gold); font-size: 22px; }
+        .dash-card p { font-size: 14px; margin: 0; }
+        .dash-full { grid-column: span 2; background: var(--navy); color: white; border-top: none; border-left: 8px solid var(--gold); display: flex; align-items: center; justify-content: space-between; }
+        .dash-full h4 { color: var(--gold); }
+        .dash-full p { color: var(--pearl); font-size: 16px; margin: 0; max-width: 80%; }
+
+        /* Navegación */
+        .controls {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            display: flex; align-items: center; gap: 15px;
+            background: white; padding: 8px 20px; border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 100; border: 2px solid var(--gold);
+        }
+        .nav-btn {
+            background: var(--navy); color: white; border: none; padding: 8px 15px;
+            border-radius: 20px; cursor: pointer; font-family: 'Montserrat', sans-serif;
+            font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 8px; transition: all 0.2s;
+        }
+        .nav-btn:hover:not(:disabled) { background: var(--gold); }
+        .nav-btn:disabled { background: #94a3b8; cursor: not-allowed; opacity: 0.7; }
+        #slideCounter { font-weight: 700; color: var(--navy); min-width: 50px; text-align: center; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-wrapper">
+
+        <!-- SLIDE 1: Corregido -->
+        <div class="slide-container title-slide" id="slide1">
+            <i class="fa-solid fa-scale-balanced bg-watermark"></i>
+            
+            <div style="font-weight: 700; font-size: 22px; color: var(--text-dark); letter-spacing: 2px; position:relative; z-index:2; padding: 10px 30px; border: 2px solid var(--navy); border-radius: 30px;">
+                SIGLO XX - ESAM
+            </div>
+
+            <div style="text-align: center; position:relative; z-index:2; margin: 40px 0;">
+                <i class="fa-solid fa-book-bookmark" style="font-size: 60px; color: var(--gold); margin-bottom: 20px;"></i>
+                <h1 style="font-size: 55px; margin: 0;">LA NEGOCIACIÓN EN EL SISTEMA JURÍDICO BOLIVIANO</h1>
+            </div>
+
+            <div style="position:relative; z-index:2; background: var(--navy); padding: 15px 40px; border-radius: 8px; color: white;">
+                <p style="margin: 0; color: var(--gold); font-size: 16px; text-transform: uppercase; font-weight: 600; letter-spacing: 1px;">Facilitador</p>
+                <h3 style="color: white; font-size: 28px; margin: 5px 0 0 0; font-family: 'Montserrat', sans-serif;">M.Sc. Alberto Mercado Carrasco</h3>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide-container section-slide" id="slide2">
+            <i class="fa-solid fa-landmark bg-watermark" style="left: -50px; bottom: -50px; right: auto;"></i>
+            <i class="fa-solid fa-scale-unbalanced" style="font-size: 55px; color: var(--gold); margin-bottom: 20px; position:relative; z-index:2;"></i>
+            <h1 style="position:relative; z-index:2;">Unidad I</h1>
+            <p style="position:relative; z-index:2;">Ubicación jurídica de la negociación en el sistema boliviano</p>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide-container" id="slide3">
+            <h2 class="slide-title">Introducción de la Unidad</h2>
+            <div class="content-area">
+                <div class="split-layout">
+                    <div>
+                        <p>Hay una confusión de base que conviene despejar desde el inicio: <strong>en Bolivia la negociación sí existe, sí opera y sí produce efectos relevantes</strong> en la práctica civil, pero no fue positivizada por la Ley 708 con el mismo desarrollo procedimental que la conciliación o el arbitraje.</p>
+                        <div class="verbatim-box">
+                            <p>La clave está en entender que la negociación es, ante todo, una <strong>vía autocompositiva</strong>. Las partes resuelven sus diferencias de manera autónoma y voluntaria.</p>
+                        </div>
+                    </div>
+                    <div style="background: var(--navy); color: white; padding: 25px; border-radius: 12px; border-right: 8px solid var(--gold);">
+                        <i class="fa-solid fa-handshake-angle" style="font-size: 40px; color: var(--gold); margin-bottom: 15px;"></i>
+                        <h3 style="color: var(--gold); margin-bottom: 10px;">Control del Proceso</h3>
+                        <p style="color: var(--pearl);">No interviene un juez o un tercero con autoridad para imponer una decisión; el control del proceso y el resultado final depende exclusivamente de los involucrados.</p>
+                    </div>
+                </div>
+                
+                <div class="bottom-box">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <div>
+                        <h4>Perspectiva Práctica</h4>
+                        <p>No se debe sobredimensionar creyendo que es un procedimiento legal cerrado con efectos automáticos, ni minimizarla como una simple charla informal. Puede ser absorbida por la conciliación o cerrar un arbitraje.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Corregido Título y Centrado -->
+        <div class="slide-container" id="slide4">
+            <h2 class="slide-title">Negociación y medios alternativos de resolución de controversias</h2>
+            <div class="content-area">
+                <div class="flip-grid">
+                    <div class="flip-card">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <i class="fa-solid fa-handshake-simple"></i>
+                                <h3>Negociación</h3>
+                            </div>
+                            <div class="flip-back">
+                                <h4>Concepto Clave</h4>
+                                <p>"Sistema de resolución de conflictos en el que dos o más partes con intereses contrapuestos se comunican para llegar a un acuerdo, cediendo algo cada una."<br><br><strong>Rasgos:</strong> 1. Conflicto. 2. Comunicación. 3. Solución construida por partes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <i class="fa-solid fa-users"></i>
+                                <h3>Conciliación</h3>
+                            </div>
+                            <div class="flip-back">
+                                <h4>Tercero Imparcial</h4>
+                                <p>"Medio alternativo al que las personas acceden libre y voluntariamente antes o durante un proceso judicial o arbitral, con colaboración de un conciliador."</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <i class="fa-solid fa-comments"></i>
+                                <h3>Mediación</h3>
+                            </div>
+                            <div class="flip-back">
+                                <h4>Facilitación</h4>
+                                <p>"Proceso voluntario en el que un tercero neutral facilita la comunicación para que las propias partes alcancen por sí mismas un acuerdo." El mediador no impone, ordena el diálogo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bottom-box" style="background: white; border: 2px solid var(--navy); border-left: 6px solid var(--navy);">
+                    <i class="fa-solid fa-language" style="color: var(--navy);"></i>
+                    <div>
+                        <h4 style="color: var(--navy);">Precisión Terminológica Boliviana</h4>
+                        <p style="color: var(--text-dark);">En Bolivia, la expresión normativamente más segura es "medios alternativos de resolución de controversias" (Ley 708). Usar el vocabulario legal exacto garantiza seguridad jurídica.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Corregido Título y Línea Org Chart y Relleno inferior -->
+        <div class="slide-container" id="slide5">
+            <h2 class="slide-title">Negociación, conciliación, mediación, transacción y arbitraje</h2>
+            <div class="content-area">
+                <div class="org-chart">
+                    <div class="org-root">Sistemas de Resolución de Controversias</div>
+                    <div class="org-branches">
+                        <div class="org-node">
+                            <i class="fa-solid fa-handshake"></i>
+                            <h4>Negociación</h4>
+                            <p>Vía autocompositiva. Las partes deciden solas.</p>
+                        </div>
+                        <div class="org-node">
+                            <i class="fa-solid fa-file-contract"></i>
+                            <h4>Transacción</h4>
+                            <p>Contrato resultado. Cristalización del acuerdo.</p>
+                        </div>
+                        <div class="org-node">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                            <h4>Conciliación</h4>
+                            <p>Acercamiento con tercero imparcial (Ley 708).</p>
+                        </div>
+                        <div class="org-node">
+                            <i class="fa-solid fa-gavel"></i>
+                            <h4>Arbitraje</h4>
+                            <p>Decisión heterónoma. Tercero resuelve vía laudo.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bottom-box">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    <div>
+                        <h4>De la Autocomposición a la Heterocomposición</h4>
+                        <p>La negociación es el camino base; la transacción su producto jurídico; la conciliación institucionaliza el acercamiento; y el arbitraje delega el poder de decisión a un tercero vinculante.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Relleno Inferior añadido -->
+        <div class="slide-container" id="slide6">
+            <i class="fa-solid fa-book-quran bg-watermark"></i>
+            <h2 class="slide-title">La Negociación en la Ley 708</h2>
+            <div class="content-area">
+                <div id="formula-container">
+                    <div style="font-size: 28px; font-family: 'Playfair Display', serif; color: var(--navy); font-weight: 600;">
+                        MASC (Ley 708) = Conciliación + Arbitraje + (Negociación)
+                    </div>
+                    <div class="math-legend">
+                        <div class="legend-item"><i class="fa-solid fa-circle-info" style="color:var(--navy);"></i> MASC: Medios Alternativos Ley 708</div>
+                        <div class="legend-item"><i class="fa-solid fa-circle-info" style="color:var(--navy);"></i> (Negociación): Vía Accesoria o Integrada</div>
+                    </div>
+                </div>
+
+                <div class="verbatim-box">
+                    <p>"El artículo 22 establece que la mediación, la negociación o la amigable composición pueden acompañar a la conciliación, como medios accesorios, independientes o integrados..."</p>
+                </div>
+
+                <div class="bottom-box" style="background: white; border: 2px solid var(--navy); border-left: 6px solid var(--navy);">
+                    <i class="fa-solid fa-building" style="color: var(--navy);"></i>
+                    <div>
+                        <h4 style="color: var(--navy);">Estructura Institucional</h4>
+                        <p style="color: var(--text-dark);">El Art. 14 prevé Centros de Conciliación y de Arbitraje. La omisión legislativa de "Centros de Negociación" confirma que esta técnica quedó como un medio reconocible, pero sin administración especializada independiente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Timeline con colores -->
+        <div class="slide-container" id="slide7">
+            <h2 class="slide-title">La Negociación en el Proceso Civil</h2>
+            <div class="content-area">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>Conciliación Previa Obligatoria</h3>
+                        <p>Art. 292 CPC. Antes de la demanda principal. Empuja a las partes a un escenario pre-litigio donde la negociación despliega su valor institucional.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>Conciliación Intraprocesal</h3>
+                        <p>Art. 234 CPC. El juez en audiencia preliminar tiene el deber legal de instar a conciliar. La negociación cambia su foco al litigio abierto.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>Transacción Homologable</h3>
+                        <p>Art. 232 CPC. Permite transigir en cualquier estado. El acuerdo directo y privado se convierte en título jurídicamente robustecido con valor de cosa juzgada.</p>
+                    </div>
+                </div>
+                
+                <div class="bottom-box">
+                    <i class="fa-solid fa-gavel"></i>
+                    <div>
+                        <h4>Incentivos Procesales</h4>
+                        <p>La incomparecencia a la conciliación determina una presunción en contra. El sistema procesal no fuerza el contenido del arreglo, pero valora negativamente la indiferencia al diálogo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: Corregido Título y relleno inferior -->
+        <div class="slide-container" id="slide8">
+            <h2 class="slide-title">Derechos disponibles y materias negociables</h2>
+            <div class="content-area">
+                <div class="flip-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div class="flip-card">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <i class="fa-solid fa-unlock-keyhole"></i>
+                                <h3>Disponibilidad (C.C.)</h3>
+                            </div>
+                            <div class="flip-back">
+                                <h4>Aptitud Jurídica</h4>
+                                <p>"El <strong>artículo 454</strong> reconoce la libertad contractual, subordinada a la ley; el <strong>artículo 519</strong> dispone que el contrato tiene fuerza de ley; el <strong>artículo 520</strong> exige buena fe."<br><br>La disponibilidad no es licencia abierta, es ordenar intereses patrimoniales lícitos.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <i class="fa-solid fa-file-signature"></i>
+                                <h3>Capacidad (Art. 946)</h3>
+                            </div>
+                            <div class="flip-back">
+                                <h4>Regla de Transacción</h4>
+                                <p>"El <strong>artículo 946</strong> del Código Civil exige capacidad de disposición sobre los bienes comprendidos en la transacción y sanciona con nulidad la transacción sobre derechos o cosas que no puedan ser materia de contrato."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bottom-box" style="background: white; border: 2px solid var(--navy); border-left: 6px solid var(--navy);">
+                    <i class="fa-solid fa-triangle-exclamation" style="color: var(--navy);"></i>
+                    <div>
+                        <h4 style="color: var(--navy);">Atención a la Asimetría (Ley 453)</h4>
+                        <p style="color: var(--text-dark);">Incluso en materias patrimoniales negociables, hay espacios donde el sistema protege a la parte débil (consumidores). La libertad de negociar no legitima cláusulas abusivas ni renuncias forzadas a derechos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: Mejorado a Flujo Completo -->
+        <div class="slide-container" id="slide9">
+            <i class="fa-solid fa-shield-halved bg-watermark" style="left: -50px; transform: rotate(15deg);"></i>
+            <h2 class="slide-title">Límites Constitucionales y Legales de la Negociación</h2>
+            <div class="content-area">
+                
+                <div class="flow-horizontal">
+                    <div class="flow-node">
+                        <i class="fa-solid fa-dove"></i>
+                        <h4>Estado Pacifista (CPE)</h4>
+                        <p>El orden constitucional favorece la solución dialogada y promueve la cultura de paz.</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right flow-arrow-h"></i>
+                    <div class="flow-node">
+                        <i class="fa-solid fa-gavel"></i>
+                        <h4>Tutela Efectiva (Art 115)</h4>
+                        <p>La negociación no admite postergar irrazonablemente el acceso a la jurisdicción pronta.</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right flow-arrow-h"></i>
+                    <div class="flow-node">
+                        <i class="fa-solid fa-ban"></i>
+                        <h4>Exclusión (Art 4 Ley 708)</h4>
+                        <p>Intransigible: Recursos naturales, orden público, estado civil y capacidad.</p>
+                    </div>
+                </div>
+
+                <div class="split-layout" style="margin-top: 15px; height: auto;">
+                    <div class="verbatim-box" style="margin-bottom: 0;">
+                        <p><strong>Prohibición Procesal (Art. 67 LOJ):</strong> Prohíbe conciliación en violencia intrafamiliar y cuestiones del interés superior de niños/as y adolescentes.</p>
+                    </div>
+                    <div class="verbatim-box" style="margin-bottom: 0; border-left-color: var(--gold);">
+                        <p><strong>Prohibición de Autotutela:</strong> "El Art. 1282 del C.C. es categórico al señalar que nadie puede hacerse justicia a sí mismo."</p>
+                    </div>
+                </div>
+
+                <div class="bottom-box">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <div>
+                        <h4>¿Cuándo dejar de negociar?</h4>
+                        <p>Se debe acudir a jurisdicción cuando la materia es indisponible, existen incapaces, medidas urgentes, o la otra parte usa dilaciones sin buena fe.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SLIDE 10 -->
+        <div class="slide-container section-slide" id="slide10">
+            <i class="fa-solid fa-scale-balanced bg-watermark" style="top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.05; font-size: 500px;"></i>
+            <i class="fa-solid fa-landmark-flag" style="font-size: 55px; color: var(--gold); margin-bottom: 20px; position:relative; z-index:2;"></i>
+            <h1 style="position:relative; z-index:2;">Unidad II</h1>
+            <p style="position:relative; z-index:2;">Fundamentos jurídicos de la negociación civil</p>
+        </div>
+
+        <!-- SLIDE 11: Relleno inferior con sistema de flechas -->
+        <div class="slide-container" id="slide11">
+            <h2 class="slide-title">Autonomía de la Voluntad vs. Poder de Disposición</h2>
+            <div class="content-area">
+                <div id="formula-container">
+                    <div style="font-size: 28px; font-family: 'Playfair Display', serif; color: var(--navy); font-weight: 600;">
+                        Acuerdo Civil Válido = Autonomía + Titularidad - Prohibición
+                    </div>
+                </div>
+
+                <div class="verbatim-box">
+                    <p><strong>Artículo 454 (C.C.):</strong> "Las partes pueden determinar libremente el contenido de los contratos... subordinada a los límites impuestos por la ley y a la realización de intereses dignos de protección jurídica."</p>
+                </div>
+
+                <div class="arrow-system">
+                    <div class="arr-step">Interés Económico <span>Voluntad material</span></div>
+                    <i class="fa-solid fa-arrow-right arr-icon"></i>
+                    <div class="arr-step">Validación Subjetiva <span>Capacidad civil / Poder</span></div>
+                    <i class="fa-solid fa-arrow-right arr-icon"></i>
+                    <div class="arr-step">Poder de Disposición <span>Titularidad del derecho</span></div>
+                    <i class="fa-solid fa-arrow-right arr-icon"></i>
+                    <div class="arr-step" style="color:var(--gold);">Negociación Válida <span>Acuerdo blindado</span></div>
+                </div>
+                
+                <div class="bottom-box" style="background: white; border: 2px solid var(--navy); border-left: 6px solid var(--navy); margin-top: 15px;">
+                    <i class="fa-solid fa-user-tie" style="color: var(--navy);"></i>
+                    <div>
+                        <h4 style="color: var(--navy);">Criterio Práctico</h4>
+                        <p style="color: var(--text-dark);">Que una parte tenga interés no significa que tenga poder jurídico para disponer. Un gerente sin facultad expresa puede conversar, pero no obligar a la persona jurídica a transigir.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SLIDE 12: Ecosistema/Cascada de Buena fe -->
+        <div class="slide-container" id="slide12">
+            <h2 class="slide-title">Buena Fe en la Conducta Negociadora</h2>
+            <div class="content-area">
+                <div class="cascade-wrapper">
+                    <div class="cascade-item">
+                        <div class="cascade-icon"><i class="fa-solid fa-comments-dollar"></i></div>
+                        <div class="cascade-text">
+                            <h3>Fase Precontractual (Tratos Preliminares)</h3>
+                            <p>Art. 465 C.C.: Exige conducirse de buena fe y resarcir el daño por negligencia u omisión en advertir causales que invaliden el contrato. La buena fe empieza antes de la firma.</p>
+                        </div>
+                    </div>
+                    <div class="cascade-item">
+                        <div class="cascade-icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <div class="cascade-text">
+                            <h3>Fase Contractual (Ejecución)</h3>
+                            <p>Art. 520 C.C.: Exige ejecutar de buena fe, obligando no solo a lo expresado, sino a los efectos que deriven según la ley, usos y equidad. Es un estándar de conducta.</p>
+                        </div>
+                    </div>
+                    <div class="cascade-item">
+                        <div class="cascade-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <div class="cascade-text">
+                            <h3>Mandato Procesal y MASC</h3>
+                            <p>Art. 3 CPC y Art. 3 Ley 708: Obligan a actuar con honestidad, lealtad y ánimo de llegar a un acuerdo. No es simple cortesía, es imperativo legal.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bottom-box">
+                    <i class="fa-solid fa-landmark"></i>
+                    <div>
+                        <h4>Jurisprudencia: Teoría de los Actos Propios</h4>
+                        <p>El Auto Supremo 777/2022 (TSJ) refuerza la buena fe contractual haciendo inadmisible que quien indujo a la otra parte a invertir o esperar, sostenga luego una postura incompatible.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: Pretensión (Robustecido) -->
+        <div class="slide-container" id="slide13">
+            <h2 class="slide-title">Pretensión jurídica, interés real y riesgo procesal</h2>
+            <div class="content-area">
+                <div class="pillar-wrapper">
+                    <div class="pillar" style="border-top-color: var(--navy);">
+                        <i class="fa-solid fa-file-invoice" style="color:var(--navy);"></i>
+                        <h3 style="color:var(--navy);">Pretensión Jurídica</h3>
+                        <p>Lo que se puede exigir legalmente y pedir en demanda. Ejemplo: "Cumplimiento de contrato y formalización de transferencia".</p>
+                    </div>
+                    <div class="pillar" style="border-top-color: var(--gold);">
+                        <i class="fa-solid fa-bullseye" style="color:var(--gold);"></i>
+                        <h3 style="color:var(--gold);">Interés Real</h3>
+                        <p>La razón de fondo o necesidad que motiva el conflicto. Ejemplo: "Seguridad dominial para obtener un crédito bancario".</p>
+                    </div>
+                    <div class="pillar" style="border-top-color: var(--slate);">
+                        <i class="fa-solid fa-chart-line" style="color:var(--slate);"></i>
+                        <h3 style="color:var(--slate);">Riesgo Procesal</h3>
+                        <p>Probabilidad de no obtener, o demorar en obtener, lo pretendido debido a incidentes, apelaciones o carga probatoria.</p>
+                    </div>
+                </div>
+
+                <div class="bottom-box">
+                    <i class="fa-solid fa-brain"></i>
+                    <div>
+                        <h4>Perspectiva Metodológica (Modelo Harvard adaptado)</h4>
+                        <p>Separar la "posición" (exigencia visible) del "interés" (razón subyacente). El abogado que negocia solo sobre posiciones cierra la mesa pronto; quien identifica intereses, diseña soluciones viables.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: Info y Prueba -->
+        <div class="slide-container" id="slide14">
+            <h2 class="slide-title">Información, prueba y posición negociadora</h2>
+            <div class="content-area">
+                <div class="pillar-wrapper" style="height: 300px;">
+                    <div class="pillar" style="border-top-color: var(--navy);">
+                        <i class="fa-solid fa-magnifying-glass-chart" style="color:var(--navy);"></i>
+                        <h3 style="color:var(--navy);">Deber de Información</h3>
+                        <p>La información no es un lujo. Art. 473 invalida consentimiento por dolo. Art. 481 sanciona ventajas injustas. Ocultar hechos vicia el negocio precontractual.</p>
+                    </div>
+                    <div class="pillar" style="border-top-color: var(--gold);">
+                        <i class="fa-solid fa-folder-open" style="color:var(--gold);"></i>
+                        <h3 style="color:var(--gold);">Respaldo Probatorio</h3>
+                        <p>La posición depende de la prueba ostensible. Una mesa no reemplaza los hechos. (Contratos, recibos, folios, comunicaciones respaldan la firmeza).</p>
+                    </div>
+                    <div class="pillar" style="border-top-color: var(--slate);">
+                        <i class="fa-solid fa-scale-balanced" style="color:var(--slate);"></i>
+                        <h3 style="color:var(--slate);">Equilibrio del Acuerdo</h3>
+                        <p>No es igualdad matemática. La transacción exige concesiones recíprocas (plazos, garantías) para mostrar reorganización racional, no imposición.</p>
+                    </div>
+                </div>
+
+                <div class="bottom-box" style="background: white; border: 2px solid var(--navy); border-left: 6px solid var(--navy);">
+                    <i class="fa-solid fa-user-secret" style="color: var(--navy);"></i>
+                    <div>
+                        <h4 style="color: var(--navy);">Protección Institucional: Confidencialidad</h4>
+                        <p style="color: var(--text-dark);">La Ley 708 y el Art. 295 del CPC protegen el contenido de los materiales presentados en conciliación, permitiendo explorar soluciones con franqueza sin temor a generar munición procesal en contra.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 15 -->
+        <div class="slide-container section-slide" id="slide15">
+            <i class="fa-solid fa-chess-knight bg-watermark" style="top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.05; font-size: 500px;"></i>
+            <i class="fa-solid fa-briefcase" style="font-size: 65px; color: var(--gold); margin-bottom: 25px; position:relative; z-index:2;"></i>
+            <h1 style="position:relative; z-index:2;">Unidad III</h1>
+            <p style="position:relative; z-index:2;">Método jurídico para preparar y conducir una negociación civil</p>
+        </div>
+
+        <!-- SLIDE 16: Diagnóstico ampliado -->
+        <div class="slide-container" id="slide16">
+            <h2 class="slide-title">Diagnóstico de Negociabilidad del Conflicto</h2>
+            <div class="content-area">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>1. Filtro de Disponibilidad (Núcleo Sustantivo)</h3>
+                        <p>Verificar si el derecho discutido admite disposición lícita por su titular. Excluye materias prohibidas u orden público (Art. 946 CC, Art. 4 Ley 708). <em>Eje patrimonial vs Personal.</em></p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>2. Filtro Procesal (Vía Institucional Adecuada)</h3>
+                        <p>Determinar la exclusión o inclusión obligatoria: Conciliación previa obligatoria, procesos excluidos (medidas cautelares, incapaces según Art. 293 CPC) o negociación directa libre.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>3. Filtro Estratégico (Temporalidad y Riesgo)</h3>
+                        <p>Evaluar el riesgo inminente de deterioro de prueba, doble transferencia o prescripción cercana. Ponderar la tutela judicial efectiva frente a la vía amigable.</p>
+                    </div>
+                </div>
+                
+                <div class="bottom-box">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <div>
+                        <h4>Conclusión Metodológica</h4>
+                        <p>Antes de sentarse a dialogar, el abogado debe responder si el conflicto puede ser negociado de manera válida y útil. Omitir el diagnóstico arriesga pactar acuerdos ineficaces, anulables o procesalmente inútiles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 17: Partes -->
+        <div class="slide-container" id="slide17">
+            <h2 class="slide-title">Identificación de Partes, Capacidad y Representación</h2>
+            <div class="content-area">
+                <div class="flip-grid">
+                    <div class="flip-card">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <i class="fa-solid fa-id-card-clip"></i>
+                                <h3>Capacidad Base (C.C.)</h3>
+                            </div>
+                            <div class="flip-back">
+                                <h4>Control Ineludible</h4>
+                                <p>Toda persona tiene capacidad jurídica. El primer paso práctico es verificar que la contraparte ostente capacidad civil y tenga título demostrable sobre el derecho para obligarse de forma lícita.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <i class="fa-solid fa-users-gear"></i>
+                                <h3>Representación Societaria</h3>
+                            </div>
+                            <div class="flip-back">
+                                <h4>Límites Corporativos</h4>
+                                <p>Revisar exhaustivamente la extensión del poder. El contrato realizado en conflicto de intereses (consigo mismo) es anulable. ¿Puede el representante renunciar a montos parciales?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <i class="fa-solid fa-file-contract"></i>
+                                <h3>Poder Especial (Ley 708)</h3>
+                            </div>
+                            <div class="flip-back">
+                                <h4>Regla Procesal MASC</h4>
+                                <p>La participación en procedimientos autocompositivos debe ser personal. De actuar por apoderado, se requiere <strong>poder especial otorgado al efecto</strong>. El mandato genérico de litigio no es suficiente.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bottom-box" style="background: white; border: 2px solid var(--navy); border-left: 6px solid var(--navy);">
+                    <i class="fa-solid fa-scale-balanced" style="color: var(--navy);"></i>
+                    <div>
+                        <h4 style="color: var(--navy);">Respaldo Jurisprudencial</h4>
+                        <p style="color: var(--text-dark);">La SCP 0994/2015-S1 recordó que para actos que ponen fin a una controversia se requiere poder especial. El mandato para litigar no se presume automáticamente mandato para disponer o transigir derechos sustantivos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 18: Construcción y Cierre separados -->
+        <div class="slide-container" id="slide18">
+            <h2 class="slide-title">Dinámica del Acuerdo: Propuesta y Cierre</h2>
+            <div class="content-area split-layout">
+                <div>
+                    <h3 style="color: var(--navy); margin-bottom: 15px;">1. Construcción de Propuesta y Contrapropuesta</h3>
+                    <div class="timeline" style="height: auto; padding-left: 30px;">
+                        <div class="timeline-item" style="padding: 15px;">
+                            <h3 style="font-size: 16px;">Precisión Normativa</h3>
+                            <p style="font-size: 13px;">La propuesta debe contener objeto, plazo y forma (Art. 296 CPC exige claridad).</p>
+                        </div>
+                        <div class="timeline-item" style="padding: 15px;">
+                            <h3 style="font-size: 16px;">Reglas del C.C.</h3>
+                            <p style="font-size: 13px;">La aceptación que introduce modificaciones se considera <strong>nueva oferta</strong>. El silencio general no vale como voluntad.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="color: var(--gold); margin-bottom: 15px;">2. Cierre y Validación Jurídica</h3>
+                    <div class="timeline" style="height: auto; padding-left: 30px;">
+                        <div class="timeline-item" style="padding: 15px; border-left-color: var(--gold);">
+                            <h3 style="font-size: 16px; color:var(--gold);">Vehículo Normativo</h3>
+                            <p style="font-size: 13px;">Convertir el entendimiento en negocio (Ej: Transacción o Acta de Conciliación) para asegurar su ejecución.</p>
+                        </div>
+                        <div class="timeline-item" style="padding: 15px; border-left-color: var(--gold);">
+                            <h3 style="font-size: 16px; color:var(--gold);">Homologación</h3>
+                            <p style="font-size: 13px;">La validación judicial exige revisar capacidad, facultad y derechos disponibles (Art 233 CPC).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bottom-box">
+                <i class="fa-solid fa-stamp"></i>
+                <div>
+                    <h4>Fase de Validación</h4>
+                    <p>La validación no empieza cuando se presenta al juzgado; empieza en la propia mesa. El abogado debe preparar el cierre asumiendo el control de legalidad posterior que hará el juez.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 19: Limites/Intereses -->
+        <div class="slide-container" id="slide19">
+            <h2 class="slide-title">Definición de Pretensiones, Intereses y Límites</h2>
+            <div class="content-area">
+                <p style="text-align: center;">Una propuesta bien construida reduce incertidumbre y obliga a responder sobre lo concreto:</p>
+                
+                <div id="formula-container">
+                    <div style="font-size: 28px; font-family: 'Playfair Display', serif; color: var(--navy); font-weight: 600;">
+                        Acuerdo Exitoso > MAAN (BATNA)
+                    </div>
+                    <div class="math-legend">
+                        <div class="legend-item" style="background: var(--navy); color: white;"><i class="fa-solid fa-arrow-trend-up" style="color:var(--gold);"></i> MAAN: Mejor Alternativa al Acuerdo Negociado</div>
+                    </div>
+                </div>
+
+                <div class="verbatim-box">
+                    <p>El abogado debe alinear intereses y fijar con claridad: <strong>objetivo principal, objetivos secundarios, elementos no negociables, concesiones posibles y umbral de salida</strong> antes de la reunión.</p>
+                </div>
+
+                <div class="bottom-box" style="background: white; border: 2px solid var(--navy); border-left: 6px solid var(--navy);">
+                    <i class="fa-solid fa-hand-holding-dollar" style="color: var(--navy);"></i>
+                    <div>
+                        <h4 style="color: var(--navy);">Límites de Cesión (C.C.)</h4>
+                        <p style="color: var(--text-dark);">El suelo legal no traspasable: objeto ilícito, causa ilícita o presiones (vicios de consentimiento). Ser flexible en lo económico no exime de la legalidad estructural.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 20 -->
+        <div class="slide-container section-slide" id="slide20">
+            <i class="fa-solid fa-building-columns bg-watermark" style="top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.05; font-size: 500px;"></i>
+            <i class="fa-solid fa-gavel" style="font-size: 65px; color: var(--gold); margin-bottom: 20px; position:relative; z-index:2;"></i>
+            <h1 style="position:relative; z-index:2;">Unidad IV</h1>
+            <p style="position:relative; z-index:2;">Aplicación de la negociación en el proceso civil y conciliación</p>
+        </div>
+
+        <!-- SLIDE 21: Antes de demanda -->
+        <div class="slide-container" id="slide21">
+            <h2 class="slide-title">Negociación antes de la Demanda</h2>
+            <div class="content-area">
+                
+                <div class="flow-horizontal">
+                    <div class="flow-node">
+                        <i class="fa-solid fa-file-contract"></i>
+                        <h4>Controversia Latente</h4>
+                        <p>Aparición del incumplimiento. Primer acercamiento directo.</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right flow-arrow-h"></i>
+                    <div class="flow-node">
+                        <i class="fa-solid fa-filter"></i>
+                        <h4>Depuración Estratégica</h4>
+                        <p>Identificar si conviene o si la urgencia exige tutela inmediata (CPE 115).</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right flow-arrow-h"></i>
+                    <div class="flow-node">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <h4>Conciliación Previa</h4>
+                        <p>Preparar el caso para el filtro obligatorio pre-litigio (Art 292 CPC).</p>
+                    </div>
+                </div>
+
+                <div class="verbatim-box" style="margin-top: 20px;">
+                    <p><strong>Artículo 465 (C.C.) - Buena Fe:</strong> "En los tratos preliminares... deben conducirse conforme a la buena fe". Usar la negociación pre-demanda solo para insolventarse o desgastar, es mala fe civil.</p>
+                </div>
+
+                <div class="bottom-box">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <div>
+                        <h4>Ensayo Serio</h4>
+                        <p>La negociación antes de demandar no es un simple tanteo. Obliga a la contraparte a definirse sobre una salida real, estableciendo una plataforma jurídica limpia si se llega al proceso judicial.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SLIDE 22: Pilares Previa e Intraprocesal -->
+        <div class="slide-container" id="slide22">
+            <h2 class="slide-title">Conciliación Previa e Intraprocesal</h2>
+            <div class="content-area">
+                <div class="pillar-wrapper" style="height: 300px;">
+                    <div class="pillar" style="border-top-color: var(--navy);">
+                        <i class="fa-solid fa-door-open" style="color: var(--navy);"></i>
+                        <h3 style="color:var(--navy);">Conciliación Previa (Art. 292)</h3>
+                        <p>Fija pretensión clara (juridifica el conflicto). Funciona como resguardo normativo fuerte y pre-litigio con alta confidencialidad (Art. 295 CPC).</p>
+                    </div>
+                    <div class="pillar" style="border-top-color: var(--gold);">
+                        <i class="fa-solid fa-gavel" style="color: var(--gold);"></i>
+                        <h3 style="color:var(--gold);">Intraprocesal (Art. 234)</h3>
+                        <p>El litigio ya existe. La negociación cambia su textura para basarse en el <strong>riesgo judicial visible</strong> (prueba expuesta). El juez asume control de legalidad.</p>
+                    </div>
+                </div>
+
+                <div class="bottom-box" style="background: white; border: 2px solid var(--navy); border-left: 6px solid var(--navy);">
+                    <i class="fa-solid fa-triangle-exclamation" style="color: var(--navy);"></i>
+                    <div>
+                        <h4 style="color: var(--navy);">Advertencia Práctica</h4>
+                        <p style="color: var(--text-dark);">En la conciliación intraprocesal, la presencia judicial puede generar "presión" subjetiva. El abogado debe resguardar la voluntariedad, evitando acuerdos cerrados por temor o cansancio.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 23: Transacción -->
+        <div class="slide-container" id="slide23">
+            <h2 class="slide-title">Negociación y Transacción Civil</h2>
+            <div class="content-area">
+                <p style="text-align: center;">La transacción es uno de los principales vehículos de cierre del derecho boliviano (Art 945 CC):</p>
+                
+                <div id="formula-container">
+                    <div style="font-size: 26px; font-family: 'Playfair Display', serif; color: var(--navy); font-weight: 600;">
+                        Transacción Válida = Acuerdo + Concesiones Recíprocas + Extinción
+                    </div>
+                </div>
+
+                <div class="verbatim-box">
+                    <p><strong>Exigencia Procesal:</strong> "El Código Procesal Civil añade que puede presentarse en cualquier estado del proceso y, para su homologación, el juez debe verificar capacidad, facultad de transigir y disponibilidad."</p>
+                </div>
+
+                <div class="bottom-box">
+                    <i class="fa-solid fa-list-check"></i>
+                    <div>
+                        <h4>Control Judicial de Homologación</h4>
+                        <p>Si la transacción recae sobre materia no disponible, o firma un apoderado sin facultades suficientes, será rechazada. El acuerdo debe construirse mirando a la homologación posible.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 24: Acuerdos Parciales Flip Cards -->
+        <div class="slide-container" id="slide24">
+            <h2 class="slide-title">Acuerdos Parciales y Reserva de Derechos</h2>
+            <div class="content-area">
+                <div class="highlight-box" style="margin-bottom: 10px;">
+                    <i class="fa-solid fa-chart-pie" style="font-size: 35px; color: var(--gold); margin-bottom: 10px;"></i>
+                    <h3 style="color: var(--gold); font-size: 20px;">El Mito del Acuerdo Total</h3>
+                    <p style="font-size: 15px;">No siempre las concesiones extinguen toda la controversia. Cerrar solo un segmento útil recupera lo principal y reduce drásticamente el objeto del litigio remanente.</p>
+                </div>
+                
+                <div class="flip-grid">
+                    <div class="flip-card" style="height: 250px;">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <i class="fa-solid fa-pen-to-square" style="font-size: 40px;"></i>
+                                <h3 style="font-size: 18px;">Reserva Explícita</h3>
+                            </div>
+                            <div class="flip-back">
+                                <h4>Precisión de Redacción</h4>
+                                <p>La reserva no puede dejarse a la intuición. Debe individualizar las obligaciones cumplidas, las futuras y las renuncias expresas para evitar embargos o anulaciones parciales.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card" style="height: 250px;">
+                        <div class="flip-inner">
+                            <div class="flip-front">
+                                <i class="fa-solid fa-shield-halved" style="font-size: 40px;"></i>
+                                <h3 style="font-size: 18px;">Prevención</h3>
+                            </div>
+                            <div class="flip-back">
+                                <h4>Apariencia de Cierre</h4>
+                                <p>El acuerdo debe aclarar taxativamente las materias <strong>no comprendidas</strong>. Una mala redacción genera apariencia de cosa juzgada total, perjudicando al que cedió.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 25: Efectos -->
+        <div class="slide-container" id="slide25">
+            <h2 class="slide-title">Efectos del Acuerdo y Ejecución</h2>
+            <div class="content-area">
+                <div class="org-chart" style="margin-top: 0;">
+                    <div class="org-root" style="background:var(--gold); color:var(--navy); border-color:var(--navy);">Eficacia y Ejecutabilidad</div>
+                    <div class="org-branches">
+                        <div class="org-node">
+                            <i class="fa-solid fa-file-contract"></i>
+                            <h4>Eficacia Inter Partes</h4>
+                            <p>Obligacional. Tiene fuerza de ley entre partes (Art 519 C.C.).</p>
+                        </div>
+                        <div class="org-node">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                            <h4>Cosa Juzgada</h4>
+                            <p>Transacción y Acta de Conciliación aprobada (Ley 708/CPC).</p>
+                        </div>
+                        <div class="org-node">
+                            <i class="fa-solid fa-gavel"></i>
+                            <h4>Ejecución Forzosa</h4>
+                            <p>Habilita ejecución de sentencia en caso de incumplimiento.</p>
+                        </div>
+                        <div class="org-node">
+                            <i class="fa-solid fa-building"></i>
+                            <h4>Eficacia Erga Omnes</h4>
+                            <p>Frente a terceros, exige publicidad registral.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bottom-box">
+                    <i class="fa-solid fa-home"></i>
+                    <div>
+                        <h4>Protección Frente a Terceros (Art. 1538 C.C.)</h4>
+                        <p>En obligaciones sobre inmuebles, el efecto práctico del acuerdo depende de su capacidad para consolidarse registralmente. Una promesa de firma privada es débil sin oponibilidad.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 26: Dashboard / Caso -->
+        <div class="slide-container" id="slide26">
+            <h2 class="slide-title">Actividad de Cierre: Evaluación Práctica</h2>
+            <div class="content-area">
+                
+                <div class="dashboard">
+                    <div class="dash-full">
+                        <h4>Caso de Estudio</h4>
+                        <p>Conflicto Inmobiliario con pago total realizado pero sin Transferencia Registrada.</p>
+                    </div>
+                    <div class="dash-card">
+                        <h4><i class="fa-solid fa-1"></i> Diagnóstico Fáctico</h4>
+                        <p>Verificación de capacidad civil de las partes, existencia de recibos de pago y disponibilidad patrimonial del inmueble en Derechos Reales.</p>
+                    </div>
+                    <div class="dash-card">
+                        <h4><i class="fa-solid fa-2"></i> Estrategia Procesal</h4>
+                        <p>Seleccionar la vía: ¿Aprovechar la Conciliación Previa o utilizar una Transacción privada con posterior demanda de homologación/cumplimiento?</p>
+                    </div>
+                    <div class="dash-card">
+                        <h4><i class="fa-solid fa-3"></i> Redacción Precisa</h4>
+                        <p>Elaborar un acuerdo (o acta) con cláusula penal por retraso y cronograma cierto de formalización notarial.</p>
+                    </div>
+                    <div class="dash-card">
+                        <h4><i class="fa-solid fa-4"></i> Cierre y Publicidad</h4>
+                        <p>Obtención de título ejecutable (homologación o acta) y consolidación del derecho vía registro (Art. 1538 CC) para protección erga omnes.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navegación Inferior Flotante -->
+    <div class="controls">
+        <button id="prevBtn" class="nav-btn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+        <span id="slideCounter">1 / 26</span>
+        <button id="nextBtn" class="nav-btn" onclick="nextSlide()">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-container');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const counter = document.getElementById('slideCounter');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            counter.innerText = `${index + 1} / ${slides.length}`;
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === slides.length - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        // Navegación por teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault(); 
+                nextSlide();
+            }
+            if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Asegurar que inicie en la diapositiva 1
+        window.onload = () => {
+            showSlide(currentSlide);
+        };
+    </script>
+</body>
+</html>
